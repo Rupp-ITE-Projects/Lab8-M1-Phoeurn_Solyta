@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.LocalCafe
+import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.ShoppingBag
@@ -148,6 +149,8 @@ fun formatCurrencyFromUsd(amountUsd: Double, defaultCurrency: String): String {
 fun ExpenseDashboard(
     uiState: ExpenseDashboardUiState,
     categories: List<String>,
+    notificationsEnabled: Boolean,
+    onTurnOnNotifications: () -> Unit,
     onExpenseClick: (Expense) -> Unit,
     onAddExpense: () -> Unit,
     onDeleteExpense: (Expense) -> Unit,
@@ -297,6 +300,16 @@ fun ExpenseDashboard(
                 .padding(horizontal = dimensionResource(id = R.dimen.spacing_medium)),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // D15: Dashboard banner when notifications are off, with a way to turn them back on
+            item {
+                AnimatedVisibility(visible = !notificationsEnabled) {
+                    NotificationsOffBanner(
+                        onTurnOn = onTurnOnNotifications,
+                        isDark = isDark
+                    )
+                }
+            }
+
             // Short load-failed banner while keeping Room expenses visible
             item {
                 AnimatedVisibility(visible = uiState.syncError) {
@@ -418,6 +431,61 @@ fun ExpenseDashboard(
 
             item {
                 Spacer(modifier = Modifier.height(84.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun NotificationsOffBanner(
+    onTurnOn: () -> Unit,
+    isDark: Boolean
+) {
+    val containerColor = if (isDark) Color(0xFF2B2416) else Color(0xFFFFF8E6)
+    val accentColor = if (isDark) Color(0xFFFFC14D) else Color(0xFFB45309)
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.45f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.NotificationsOff,
+                contentDescription = null,
+                tint = accentColor,
+                modifier = Modifier.size(22.dp)
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(id = R.string.notif_off_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(id = R.string.notif_off_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            TextButton(onClick = onTurnOn) {
+                Text(
+                    text = stringResource(id = R.string.action_turn_on),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = accentColor
+                )
             }
         }
     }

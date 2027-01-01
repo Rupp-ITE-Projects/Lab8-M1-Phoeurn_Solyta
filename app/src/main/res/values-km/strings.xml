@@ -81,4 +81,26 @@
 
     <string name="msg_sync_failed">មិនអាចផ្ទុកពីម៉ាស៊ីនមេបានទេ។ កំពុងបង្ហាញការចំណាយដែលបានរក្សាទុក។</string>
     <string name="msg_syncing">កំពុងផ្ទុកការចំណាយ…</string>
+
+    <!-- Lab 8: Permissions, Notifications, FCM, Share & Receipt Photo -->
+    <string name="notif_off_title">ការជូនដំណឹងត្រូវបានបិទ</string>
+    <string name="notif_off_desc">បើកការជូនដំណឹងដើម្បីទទួលការព្រមានថវិកា និងសារ។</string>
+    <string name="action_turn_on">បើក</string>
+
+    <string name="notif_channel_budget_name">ការព្រមានថវិកា</string>
+    <string name="notif_channel_budget_desc">ជូនដំណឹងនៅពេលការចំណាយប្រចាំខែលើសថវិកា</string>
+    <string name="notif_channel_fcm_name">សារជូនដំណឹង Push</string>
+    <string name="notif_channel_fcm_desc">សារដែលផ្ញើពី Firebase Cloud Messaging</string>
+    <string name="notif_budget_warning_title">Budget Warning!</string>
+    <string name="notif_action_open_dashboard">បើកផ្ទាំងគ្រប់គ្រង</string>
+
+    <string name="action_share">ចែករំលែក</string>
+    <string name="share_expense_chooser_title">ចែករំលែកការចំណាយតាមរយៈ</string>
+    <string name="receipt_photo_title">រូបភាពវិក្កយបត្រ</string>
+    <string name="receipt_photo_empty">មិនទាន់មានរូបភាពវិក្កយបត្រទេ</string>
+    <string name="action_add_receipt">បន្ថែមរូបវិក្កយបត្រ</string>
+    <string name="action_change_receipt">ប្តូររូបភាព</string>
+    <string name="receipt_photo_content_desc">រូបភាពវិក្កយបត្រការចំណាយ</string>
+    <string name="msg_receipt_saved">បានរក្សាទុករូបភាពវិក្កយបត្រ</string>
+    <string name="msg_receipt_save_failed">មិនអាចរក្សាទុករូបភាពវិក្កយបត្របានទេ</string>
 </resources>

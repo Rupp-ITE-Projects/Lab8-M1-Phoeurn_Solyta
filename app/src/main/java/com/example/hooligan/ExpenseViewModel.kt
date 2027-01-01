@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.YearMonth
@@ -36,13 +37,7 @@ data class ExpenseDashboardUiState(
 
     // Computed from every expense in this month regardless of category filter (never stored)
     val thisMonthTotalUsd: Double
-        get() = thisMonthExpenses.sumOf { expense ->
-            if (expense.currency.equals("USD", ignoreCase = true)) {
-                expense.amount
-            } else {
-                expense.amount / USD_TO_KHR_RATE.toDouble()
-            }
-        }
+        get() = calculateMonthTotalUsd(expenses, currentMonth)
 
     // Derived value: budget minus this month's total of every expense (never stored)
     val budgetLeftUsd: Double
@@ -50,6 +45,29 @@ data class ExpenseDashboardUiState(
 
     val isOverBudget: Boolean
         get() = budgetLeftUsd < 0.0
+}
+
+fun calculateMonthTotalUsd(
+    expenses: List<Expense>,
+    month: YearMonth = YearMonth.now()
+): Double {
+    return expenses
+        .filter { YearMonth.from(it.date) == month }
+        .sumOf { expense ->
+            if (expense.currency.equals("USD", ignoreCase = true)) {
+                expense.amount
+            } else {
+                expense.amount / USD_TO_KHR_RATE.toDouble()
+            }
+        }
+}
+
+fun isThisMonthOverBudget(
+    expenses: List<Expense>,
+    monthlyBudgetUsd: Double,
+    month: YearMonth = YearMonth.now()
+): Boolean {
+    return calculateMonthTotalUsd(expenses, month) > monthlyBudgetUsd
 }
 
 class ExpenseViewModel(
@@ -107,12 +125,18 @@ class ExpenseViewModel(
 
     fun addExpense(
         expense: Expense,
-        onComplete: (Boolean) -> Unit = {}
+        onComplete: (Boolean) -> Unit = {},
+        onBudgetExceeded: (Expense) -> Unit = {}
     ) {
         viewModelScope.launch {
             try {
                 val created = repository.addExpense(expense)
                 Log.d(logTag, "Expense added to API and saved in Room: ID=${created.id}")
+                val allExpenses = repository.getAllExpensesOnce()
+                val monthlyBudgetUsd = settingsRepository.settings.first().monthlyBudgetUsd
+                if (isThisMonthOverBudget(allExpenses, monthlyBudgetUsd)) {
+                    onBudgetExceeded(created)
+                }
                 onComplete(true)
             } catch (e: CancellationException) {
                 throw e

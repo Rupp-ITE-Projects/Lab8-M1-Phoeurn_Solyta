@@ -79,4 +79,26 @@
 
     <string name="msg_sync_failed">Could not load from server. Showing saved expenses.</string>
     <string name="msg_syncing">Refreshing expenses…</string>
+
+    <!-- Lab 8: Permissions, Notifications, FCM, Share & Receipt Photo -->
+    <string name="notif_off_title">Notifications are off</string>
+    <string name="notif_off_desc">Turn on notifications to get budget warnings and alerts.</string>
+    <string name="action_turn_on">Turn on</string>
+
+    <string name="notif_channel_budget_name">Budget Warnings</string>
+    <string name="notif_channel_budget_desc">Alerts when monthly spending exceeds your budget</string>
+    <string name="notif_channel_fcm_name">Push Messages</string>
+    <string name="notif_channel_fcm_desc">Messages sent from Firebase Cloud Messaging</string>
+    <string name="notif_budget_warning_title">Budget Warning!</string>
+    <string name="notif_action_open_dashboard">Open Dashboard</string>
+
+    <string name="action_share">Share</string>
+    <string name="share_expense_chooser_title">Share expense via</string>
+    <string name="receipt_photo_title">Receipt Photo</string>
+    <string name="receipt_photo_empty">No receipt photo attached</string>
+    <string name="action_add_receipt">Add Receipt Photo</string>
+    <string name="action_change_receipt">Change Photo</string>
+    <string name="receipt_photo_content_desc">Expense receipt photo</string>
+    <string name="msg_receipt_saved">Receipt photo saved</string>
+    <string name="msg_receipt_save_failed">Could not save receipt photo</string>
 </resources>
